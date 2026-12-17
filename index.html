@@ -1,10 +1,292 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
-        <title>MenteSana</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenteSana | Un respiro para ti</title>
+  <style>
+    :root {
+      --bg: #f6f9f7;
+      --card: #ffffff;
+      --primary: #4a7c6f;
+      --primary-hover: #3b655a;
+      --accent: #e06377;
+      --text: #2d3734;
+      --muted: #647570;
+      --border: #e1ebe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #e7f2ed 0%, #f3f8f6 100%);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .aviso-cuidado {
+      background-color: #eef6f2;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .mensajes-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .tarjeta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(45, 55, 52, 0.04);
+      transition: transform 0.2s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-2px);
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: #eaf4ef;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mensaje-texto {
+      font-size: 1.08rem;
+      margin-bottom: 16px;
+    }
+
+    .acciones {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .btn-corazon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff5f7;
+      color: var(--accent);
+      border: 1px solid #f7d4dc;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-corazon:hover {
+      background: #ffe8ed;
+    }
+
+    .btn-corazon.activo {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: scale(1.04);
+    }
+
+    .hablar-aparte {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .hablar-aparte h2 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    .hablar-aparte p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .botones-contacto {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-enlace {
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-enlace:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secundario {
+      background: #eaf4ef;
+      color: var(--primary);
+    }
+
+    .btn-secundario:hover {
+      background: #dcece4;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-        <h1>Esta es una pagina web con bloc de nota en mentesana</h1>
-<img src="image_a60a0ba.jpg" alt="imagen MenteSana">
+  <div class="container">
+    <header>
+      <h1>MenteSana</h1>
+      <p>Un rincón tranquilo con palabras que abrazan. Lee con calma, deja un corazón en lo que resuene contigo y, si necesitas conversar, aquí tienes un espacio cuidado.</p>
+    </header>
+
+    <div class="aviso-cuidado">
+      <strong>Espacio seguro:</strong> Este lugar está pensado para acompañarnos con respeto y empatía. Si atraviesas un momento muy difícil, recuerda buscar también apoyo profesional o de confianza en tu comunidad.
+    </div>
+
+    <main id="listaMensajes" class="mensajes-lista"></main>
+
+    <section class="hablar-aparte">
+      <h2>¿Quieres hablar aparte o compartir cómo te sientes?</h2>
+      <p>Para cuidar este espacio de comentarios dañinos, las conversaciones se realizan por canales privados y moderados.</p>
+      <div class="botones-contacto">
+        <!-- Reemplaza estos enlaces con tu formulario o canal real -->
+        <a class="btn-enlace" href="https://forms.google.com" target="_blank" rel="noopener">Escribir en privado</a>
+        <a class="btn-enlace btn-secundario" href="mailto:tu-correo@ejemplo.com?subject=Hola%20MenteSana">Enviar un correo</a>
+      </div>
+    </section>
+
+    <footer>
+      Hecho con cariño para MenteSana
+    </footer>
+  </div>
+
+  <script>
+    // 1. Aquí agregas o editas todos tus mensajes hermosos:
+    const mensajes = [
+      {
+        id: "msg-1",
+        categoria: "Calma",
+        texto: "No tienes que resolver toda tu vida hoy. Respirar profundo y dar un paso pequeño ya es suficiente por ahora.",
+        corazonesBase: 12
+      },
+      {
+        id: "msg-2",
+        categoria: "Ánimo",
+        texto: "No te creas las cosas malas que te digan, y, si quizá lo has hecho, no creas si te dicen que no cambiaras, no lo puedes  ver, pero el cambio comienza desde que tu mente ya acción decide ser capaz de lo que antes no fué.",
+        corazonesBase: 19
+      },
+      {
+        id: "msg-3",
+        categoria: "Gratitud",
+        texto: "Permítete descansar sin culpa. Tu valor no depende de qué tan productivo haya sido tu día.",
+        corazonesBase: 24
+      }
+    ];
+
+    const contenedor = document.getElementById("listaMensajes");
+
+    // Guarda en el navegador del visitante qué corazones ya tocó
+    const likesGuardados = JSON.parse(localStorage.getItem("mentesana_likes") || "{}");
+
+    function renderizarMensajes() {
+      contenedor.innerHTML = "";
+
+      mensajes.forEach((item) => {
+        const dioLike = Boolean(likesGuardados[item.id]);
+        const total = item.corazonesBase + (dioLike ? 1 : 0);
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta";
+        tarjeta.innerHTML = `
+          <span class="etiqueta">${item.categoria}</span>
+          <p class="mensaje-texto">${item.texto}</p>
+          <div class="acciones">
+            <button class="btn-corazon ${dioLike ? "activo" : ""}" data-id="${item.id}" aria-pressed="${dioLike}">
+              <span>${dioLike ? "❤️" : "🤍"}</span>
+              <span>${total}</span>
+            </button>
+          </div>
+        `;
+
+        contenedor.appendChild(tarjeta);
+      });
+
+      document.querySelectorAll(".btn-corazon").forEach((boton) => {
+        boton.addEventListener("click", () => {
+          const id = boton.getAttribute("data-id");
+          likesGuardados[id] = !likesGuardados[id];
+          localStorage.setItem("mentesana_likes", JSON.stringify(likesGuardados));
+          renderizarMensajes();
+        });
+      });
+    }
+
+    renderizarMensajes();
+  </script>
 </body>
 </html>
-
